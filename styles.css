@@ -1,0 +1,124 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: auto;
+    background-color: cornsilk;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Iceland";
+    font-size: 60px;
+}
+
+/* main container */
+.container {
+    width: 100%;
+    height: 100%;
+    /* border: 2px red solid; */
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 100px;
+}
+
+/* dimensions of the game board */
+.gameboard {
+    width: 800px;
+    height: 960px;
+    box-shadow: 5px 5px 5px rgba(0,0,0,0.5);
+    background-color: white;
+    /* border: 1px solid green; */
+    display: grid;
+    grid-template-columns: (5, 1fr);
+}
+
+/* the output div for the random letter */
+#letter {
+    font-size: 60px;
+    color: red;
+    margin: 10px 0;
+}
+
+/* the output div for the random number */
+#number {
+    font-size: 60px;
+    color: blue;
+    margin: 5px 0;
+}
+
+/* free space font-size */
+.cell13 {
+    font-size: 35px;
+}
+
+/* top row of gameboard BINGO*/
+.top-row {
+    background-color: gainsboro;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.second-row, .third-row, .fourth-row, .fifth-row, .sixth-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+/* creating the square sizes of gameboard */
+.top-row div, .second-row div, .third-row div, .fourth-row div, .fifth-row div, .sixth-row div {
+    width: 160px;
+    height:  160px;
+    border: 1px blue solid;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* start button */
+#start-button {
+    width: 200px;
+    height: 100px;
+    border-radius: 30px;
+    background-color: blue;
+    color: white;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 30px;
+    margin: 30px auto;
+    transition: 1s;
+    border: 2px solid white;
+}
+
+#start-button:hover {
+    scale: 1.05;
+    transition: 1s;
+}
+
+#give-number {
+    width: 200px;
+    height: 100px;
+    border-radius: 30px;
+    background-color: greenyellow;
+    color: black;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 30px;
+    margin: 30px auto;
+    transition: 1s;
+    border: 2px solid white;
+}
+
+#give-number:hover {
+    scale: 1.05;
+    transition: 1s;
+}
