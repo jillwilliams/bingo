@@ -39,13 +39,16 @@ const cellTwentytwoEl = document.querySelector(".cell22");
 const cellTwentythreeEl = document.querySelector(".cell23");
 const cellTwentyfourEl = document.querySelector(".cell24");
 const cellTwentyfiveEl = document.querySelector(".cell25");
-
+let intervalId;
 
 
 startButtonEl.addEventListener("click", generateRandomNumber);
 giveNumberEl.addEventListener("click", playGame);
 
 function generateRandomNumber() {
+    resetCallerPool();
+    clearInterval(intervalId);
+
     // generate numbers for column "B"
     const numbers = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
     const cells = [cellOneEl, cellTwoEl, cellThreeEl, cellFourEl, cellFiveEl];
@@ -110,6 +113,8 @@ function generateRandomNumber() {
     for (let i = 0; i < cellsO.length; i++) {
         cellsO[i].innerText = numbersO[i];
     }
+    playGame();
+    intervalId = setInterval(playGame, 7000);
 }
 
 
@@ -191,11 +196,13 @@ function changeCellColor(event) {
 };
 
 
-// Generates a call every 7 seconds
-const intervalId = setInterval(() => {
-    playGame()
-    }, 7000);
 
+
+
+// // Generates a call every 7 seconds
+// const intervalId = setInterval(() => {
+//     playGame()
+//     }, 7000);
 
 
 
