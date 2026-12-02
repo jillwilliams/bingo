@@ -113,43 +113,73 @@ function generateRandomNumber() {
 }
 
 
-function playGame() {
-    const letters = ["B", "I", "N", "G", "O"];
-    const randomIndex = Math.floor(Math.random() * letters.length);
-    const randomLetter = letters[randomIndex];  
-        letterEl.innerText = randomLetter;
+// 1. Create a pool of all 75 numbers outside the function
+let callerPool = [];
 
-    if (randomLetter === "B") {
-        const number = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
-        const randomNumber = Math.floor(Math.random() * number.length);
-        const randomNumbers = number[randomNumber];  
-        numberEl.innerText = randomNumbers;
-    } 
-    if (randomLetter === "I") {
-        const number = [16,17,18,19,20,21,22,23,24,25,26,27,28,29,30];
-        const randomNumber = Math.floor(Math.random() * number.length);
-        const randomNumbers = number[randomNumber];  
-        numberEl.innerText = randomNumbers;
-    } 
-    if (randomLetter === "N") {
-        const number = [31,32,33,34,35,36,37,38,39,40,41,42,43,44,45];
-        const randomNumber = Math.floor(Math.random() * number.length);
-        const randomNumbers = number[randomNumber];  
-        numberEl.innerText = randomNumbers;
-    } 
-    if (randomLetter === "G") {
-        const number = [46,47,48,49,50,51,52,53,54,55,56,57,58,59,60];
-        const randomNumber = Math.floor(Math.random() * number.length);
-        const randomNumbers = number[randomNumber];  
-        numberEl.innerText = randomNumbers;
+function resetCallerPool() {
+    callerPool = [];
+    for (let i = 1; i <= 75; i++) {
+        callerPool.push(i);
     }
-    if (randomLetter === "O") {
-        const number = [61,62,63,64,65,66,67,68,69,70,71,72,73,74,75];
-        const randomNumber = Math.floor(Math.random() * number.length);
-        const randomNumbers = number[randomNumber];  
-        numberEl.innerText = randomNumbers;
-    } 
-} 
+    // Shuffle the pool (Fisher-Yates shuffle)
+    for (let i = callerPool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [callerPool[i], callerPool[j]] = [callerPool[j], callerPool[i]];
+    }
+}
+
+// Initialize the pool right away
+resetCallerPool();
+
+function playGame() {
+    // Stop if all 75 numbers have been called
+    if (callerPool.length === 0) {
+        letterEl.innerText = "DONE";
+        numberEl.innerText = "-";
+        clearInterval(intervalId); // Stops the 7-second timer
+        return;
+    }
+
+    // 2. Remove and grab the last number from the shuffled pool
+    const currentNumber = callerPool.pop();
+
+    // 3. Determine the matching letter automatically
+    let currentLetter = "";
+    if (currentNumber <= 15) {
+        currentLetter = "B";
+    } else if (currentNumber <= 30) {
+        currentLetter = "I";
+    } else if (currentNumber <= 45) {
+        currentLetter = "N";
+    } else if (currentNumber <= 60) {
+        currentLetter = "G";
+    } else {
+        currentLetter = "O";
+    }
+
+  // 4. Update the screen and ball color
+    letterEl.innerText = currentLetter;
+    numberEl.innerText = currentNumber;
+    ballColor(numberEl, currentNumber);
+}
+
+
+
+
+function ballColor(element, currentNumber) {
+    if (currentNumber <= 15) {
+        element.style.backgroundColor = "red";
+    } else if (currentNumber <= 30) {
+        element.style.backgroundColor = "blue";
+    } else if (currentNumber <= 45) {
+        element.style.backgroundColor = "green";
+    } else if (currentNumber <= 60) {
+        element.style.backgroundColor = "orange";
+    } else {
+        element.style.backgroundColor = "purple";
+    }
+};
+
 
 document.addEventListener("click", changeCellColor);
 
@@ -160,12 +190,11 @@ function changeCellColor(event) {
     }
 };
 
+
 // Generates a call every 7 seconds
 const intervalId = setInterval(() => {
     playGame()
     }, 7000);
-
-
 
 
 
