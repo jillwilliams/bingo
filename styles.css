@@ -41,7 +41,7 @@ body {
 
 /* the output div for the random letter */
 #letter {
-    font-size: 60px;
+    font-size: 70px;
     color: blue;
     margin: 10px 0;
 }
@@ -87,14 +87,14 @@ body {
 .top-row div, .second-row div, .third-row div, .fourth-row div, .fifth-row div, .sixth-row div {
     width: 160px;
     height:  160px;
-    border: 1px blue solid;
+    border: 1px black solid;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 
-/* start button */
+/* new card button */
 #new-card-button {
     width: 200px;
     height: 100px;
@@ -106,7 +106,7 @@ body {
     font-size: 30px;
     margin: 30px auto;
     transition: 1s;
-    border: 2px solid white;
+    border: 2px solid black;
 }
 
 #new-card-button:hover {
@@ -114,6 +114,7 @@ body {
     transition: 1s;
 }
 
+/* start game button */
 #give-number {
     width: 200px;
     height: 100px;
@@ -123,9 +124,9 @@ body {
     cursor: pointer;
     font-family: inherit;
     font-size: 30px;
-    margin: 30px auto;
+    margin: 20px auto;
     transition: 1s;
-    border: 2px solid white;
+    border: 2px solid black;
 }
 
 #give-number:hover {
@@ -133,3 +134,57 @@ body {
     transition: 1s;
 }
 
+@media screen and (max-width: 768px) {
+    
+}
+
+@media screen and (max-width: 375px) {
+    body {
+        font-size: 30px;
+    }
+    /* free space font-size */
+    .cell13 {
+        font-size: 20px;
+    }
+    .container {
+        margin-top: 10px;
+    }
+    .gameboard {
+        width: 350px;
+        height: 420px;
+    }
+    /* the output div for the letter b,i,n,g,o */
+    #letter {
+        font-size: 40px;
+    }
+    /* the output div for the random number */
+    #number {
+        font-size: 30px;
+        width: 50px;
+        height: 50px;
+    }
+    /* creating the square sizes of gameboard */
+    .top-row div, .second-row div, .third-row div, .fourth-row div, .fifth-row div, .sixth-row div {
+        width: 70px;
+        height:  70px;
+    }
+    /* new card button */
+    #new-card-button {
+        width: 120px;
+        height: 60px;
+        border-radius: 15px;
+        font-size: 25px;
+        margin: 10px auto;
+    }
+    /* start game button */
+    #give-number {
+        width: 120px;
+        height: 60px;
+        border-radius: 15px;
+        font-size: 25px;
+        margin: 10px auto;
+        
+    }
+
+
+}
