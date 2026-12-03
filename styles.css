@@ -60,7 +60,6 @@ body {
     justify-content: center;
     align-items: center;
     margin-bottom: 20px;
-
 }
 
 /* free space font-size */
@@ -92,7 +91,6 @@ body {
     justify-content: center;
     align-items: center;
 }
-
 
 /* new card button */
 #new-card-button {
@@ -134,28 +132,26 @@ body {
     transition: 1s;
 }
 
-@media screen and (max-width: 768px) {
-    
-}
-
+/* ----------------------------------------------- */
+/* iphone se */
 @media screen and (max-width: 375px) {
     body {
-        font-size: 30px;
+        font-size: 40px;
     }
     /* free space font-size */
     .cell13 {
-        font-size: 20px;
+        font-size: 30px;
     }
     .container {
         margin-top: 10px;
     }
     .gameboard {
-        width: 350px;
-        height: 420px;
+        width: 300px;
+        height: 360px;
     }
     /* the output div for the letter b,i,n,g,o */
     #letter {
-        font-size: 40px;
+        font-size: 30px;
     }
     /* the output div for the random number */
     #number {
@@ -165,8 +161,8 @@ body {
     }
     /* creating the square sizes of gameboard */
     .top-row div, .second-row div, .third-row div, .fourth-row div, .fifth-row div, .sixth-row div {
-        width: 70px;
-        height:  70px;
+        width: 60px;
+        height:  60px;
     }
     /* new card button */
     #new-card-button {
@@ -183,8 +179,204 @@ body {
         border-radius: 15px;
         font-size: 25px;
         margin: 10px auto;
-        
     }
+}
 
+/* iphone 16 */
+@media screen and (max-width: 393px) {
+    body {
+        font-size: 40px;
+    }
+    /* free space font-size */
+    .cell13 {
+        font-size: 30px;
+    }
+    .container {
+        margin-top: 10px;
+    }
+    .gameboard {
+        width: 300px;
+        height: 360px;
+    }
+    /* the output div for the letter b,i,n,g,o */
+    #letter {
+        font-size: 40px;
+    }
+    /* the output div for the random number */
+    #number {
+        font-size: 30px;
+        width: 50px;
+        height: 50px;
+    }
+    /* creating the square sizes of gameboard */
+    .top-row div, .second-row div, .third-row div, .fourth-row div, .fifth-row div, .sixth-row div {
+        width: 60px;
+        height:  60px;
+    }
+    /* new card button */
+    #new-card-button {
+        width: 120px;
+        height: 60px;
+        border-radius: 15px;
+        font-size: 25px;
+        margin: 10px auto;
+    }
+    /* start game button */
+    #give-number {
+        width: 120px;
+        height: 60px;
+        border-radius: 15px;
+        font-size: 25px;
+        margin: 10px auto;   
+    }
+}
 
+/* iphone 16 pro max */
+@media screen and (max-width: 440px) {
+    body {
+        font-size: 30px;
+    }
+    /* free space font-size */
+    .cell13 {
+        font-size: 20px;
+    }
+    .container {
+        margin-top: 10px;
+    }
+    .gameboard {
+        width: 400px;
+        height: 480px;
+    }
+    /* the output div for the letter b,i,n,g,o */
+    #letter {
+        font-size: 40px;
+    }
+    /* the output div for the random number */
+    #number {
+        font-size: 30px;
+        width: 50px;
+        height: 50px;
+    }
+    /* creating the square sizes of gameboard */
+    .top-row div, .second-row div, .third-row div, .fourth-row div, .fifth-row div, .sixth-row div {
+        width: 80px;
+        height:  80px;
+    }
+    /* new card button */
+    #new-card-button {
+        width: 120px;
+        height: 60px;
+        border-radius: 15px;
+        font-size: 25px;
+        margin: 10px auto;
+    }
+    /* start game button */
+    #give-number {
+        width: 120px;
+        height: 60px;
+        border-radius: 15px;
+        font-size: 25px;
+        margin: 30px auto;   
+    }
+}
+
+/* ipad mini */
+@media screen and (max-width: 768px) {
+    /* free space font-size */
+    .cell13 {
+        font-size: 30px;
+    }
+    .container {
+        margin-top: 10px;
+    }
+    .title {
+        font-size: 40px;
+    }
+    .gameboard {
+        width: 600px;
+        height: 840px;
+        scale: 0.80;
+        margin-top: -70px;
+    }
+    /* the output div for the letter b,i,n,g,o */
+    #letter {
+        font-size: 30px;
+    }
+    /* the output div for the random number */
+    #number {
+        font-size: 30px;
+        width: 60px;
+        height: 60px;
+    }
+    /* creating the square sizes of gameboard */
+    .top-row div, .second-row div, .third-row div, .fourth-row div, .fifth-row div, .sixth-row div {
+        width: 120px;
+        height:  120px;
+    }
+    /* new card button */
+    #new-card-button {
+        width: 160px;
+        height: 80px;
+        border-radius: 15px;
+        font-size: 35px;
+        margin: 10px auto;
+    }
+    /* start game button */
+    #give-number {
+        width: 160px;
+        height: 90px;
+        border-radius: 15px;
+        font-size: 35px;
+        margin: 30px auto;   
+    }
+}
+
+/* ipad pro */
+@media screen and (max-width: 1032px) {
+    /* free space font-size */
+    .cell13 {
+        font-size: 30px;
+    }
+    .container {
+        margin-top: 10px;
+    }
+    .title {
+        font-size: 50px;
+    }
+    .gameboard {
+        width: 900px;
+        height: 1080px;
+    }
+    /* the output div for the letter b,i,n,g,o */
+    #letter {
+        font-size: 70px;
+    }
+    /* the output div for the random number */
+    #number {
+        font-size: 60px;
+        width: 80px;
+        height: 80px;
+    }
+    /* creating the square sizes of gameboard */
+    .top-row div, .second-row div, .third-row div, .fourth-row div, .fifth-row div, .sixth-row div {
+        width: 180px;
+        height:  180px;
+    }
+    /* new card button */
+    #new-card-button {
+        width: 160px;
+        height: 80px;
+        border-radius: 15px;
+        font-size: 30px;
+        margin: 10px auto;
+        margin-bottom: 30px;
+    }
+    /* start game button */
+    #give-number {
+        width: 160px;
+        height: 90px;
+        border-radius: 15px;
+        font-size: 35px;
+        margin: 30px auto;   
+    }
 }
