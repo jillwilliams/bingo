@@ -1,8 +1,10 @@
 const letterEl = document.getElementById('letter');
 const numberEl = document.getElementById('number');
 const startButtonEl = document.getElementById('give-number');
-const newCardButtonEl = document.getElementById('new-card-button'); // Match your HTML button ID
+const newCardButtonEl = document.getElementById('new-card-button'); 
 const giveNumberEl = document.getElementById('give-number');
+const pauseButtonEl = document.getElementById('pause-game');
+
 
 const cellOneEl = document.querySelector('.cell1');
 const cellTwoEl = document.querySelector('.cell2');
@@ -34,21 +36,25 @@ const cellTwentyfourEl = document.querySelector('.cell24');
 const cellTwentyfiveEl = document.querySelector('.cell25');
 
 let intervalId = null;
+let startDelayId = null;
 let isGameStarted = false;
+let isPaused = false;
 let callerPool = [];
+let calledNumbers = new Set();
 
 
 startButtonEl.addEventListener('click', startGame);
 if (newCardButtonEl) {
     newCardButtonEl.addEventListener('click', generateCard);
+    newCardButtonEl.addEventListener('click', startNewGame);
 }
-giveNumberEl.addEventListener('click', handleManualCall);
-
 
 generateCard();
 
 
 function generateCard() {
+    calledNumbers.clear();
+
     document.querySelectorAll('.cell').forEach(cell => {
         cell.style.backgroundColor = '';
     });
@@ -67,14 +73,44 @@ function generateCard() {
 
 
 function startGame() {
+    clearTimeout(startDelayId);
     isGameStarted = true;
+    isPaused = false;
+    pauseButtonEl.innerText = 'PAUSE';
     resetCallerPool();
     clearInterval(intervalId);
-
-    
     playGame();
-    intervalId = setInterval(playGame, 6000);
+    intervalId = setInterval(playGame, 5000);
 }
+
+
+if (newCardButtonEl) {
+    newCardButtonEl.addEventListener('click', startNewGame);
+}
+
+
+function startNewGame() {
+    clearInterval(intervalId);
+    clearTimeout(startDelayId);
+    isGameStarted = true;
+
+    isPaused = false;
+    pauseButtonEl.innerText = 'PAUSE'
+
+    letterEl.innerText = '';
+    numberEl.innerText = '';
+    numberEl.style.backgroundColor = '';
+    numberEl.style.color = '';
+
+    generateCard();
+    
+    startDelayId = setTimeout(() => {
+        if (!isPaused) {
+            startGame();
+        }
+    }, 2000);
+}
+
 
 function fillColumn(numbers, cells) {
     for (let i = numbers.length - 1; i > 0; i--) {
@@ -86,17 +122,9 @@ function fillColumn(numbers, cells) {
     }
 }
 
-function handleManualCall() {
-    if (!isGameStarted) return;
-    playGame();
-
-    if (callerPool.length > 0) {
-        clearInterval(intervalId);
-        intervalId = setInterval(playGame, 7000);
-    }
-}
 
 function resetCallerPool() {
+    calledNumbers.clear();
     callerPool = [];
     for (let i = 1; i <= 75; i++) {
         callerPool.push(i);
@@ -106,6 +134,7 @@ function resetCallerPool() {
         [callerPool[i], callerPool[j]] = [callerPool[j], callerPool[i]];
     }
 }
+
 
 function playGame() {
     if (callerPool.length === 0) {
@@ -117,6 +146,7 @@ function playGame() {
     }
 
     const currentNumber = callerPool.pop();
+    calledNumbers.add(currentNumber);
     let currentLetter = '';
 
     if (currentNumber <= 15) {
@@ -136,28 +166,125 @@ function playGame() {
     ballColor(numberEl, currentNumber);
 }
 
+
 function ballColor(element, currentNumber) {
     if (currentNumber <= 15) {
-        element.style.backgroundColor = 'red';
+        element.style.backgroundColor = '#fe2712';
+        element.style.color = 'white';
     } else if (currentNumber <= 30) {
-        element.style.backgroundColor = 'blue';
+        element.style.backgroundColor = 'yellow';
+        element.style.color = 'black';
     } else if (currentNumber <= 45) {
-        element.style.backgroundColor = 'green';
+        element.style.backgroundColor = '#50c878';
+        element.style.color = 'white';
     } else if (currentNumber <= 60) {
-        element.style.backgroundColor = 'orange';
+        element.style.backgroundColor = '#4666FF';
+        element.style.color = 'white';
     } else {
-        element.style.backgroundColor = 'purple';
+        element.style.backgroundColor = '#912cee';
+        element.style.color = 'white';
     }
 }
 
 document.addEventListener('click', changeCellColor);
 
+
 function changeCellColor(event) {
-    if (event.target.classList.contains('cell')) {
-        if (event.target.style.backgroundColor === 'yellow') {
-        event.target.style.backgroundColor = '';
+    const cell = event.target.closest('.cell');
+
+    if (!cell) return;
+
+    if (cell.classList.contains('cell13')) {
+        if (cell.style.backgroundColor === 'yellow') {
+            cell.style.backgroundColor = '';
         } else {
-        event.target.style.backgroundColor = 'yellow';
+            cell.style.backgroundColor = 'yellow';
+            checkWin();
         }
+        return;
+    }
+
+
+    const cellNumber = parseInt(cell.innerText, 10);
+    if (!calledNumbers.has(cellNumber)) {
+        return;
+    }
+
+    if (cell.style.backgroundColor === 'yellow') {
+        cell.style.backgroundColor = '';
+    } else {
+        cell.style.backgroundColor = 'yellow';
+        checkWin();
+    }
+}
+
+
+pauseButtonEl.addEventListener('click', pauseGame);
+
+
+function pauseGame() {
+    if (!isGameStarted) return;
+
+    if (!isPaused) {
+        clearInterval(intervalId);
+        clearTimeout(startDelayId);
+
+        isPaused = true;
+        pauseButtonEl.innerHTML = 'RESUME';
+    } else {
+        isPaused = false;
+        pauseButtonEl.innerText = 'PAUSE GAME';
+
+        if (callerPool.length === 0 && calledNumbers.size === 0) {
+            startGame();
+        } else {
+            intervalId = setInterval(playGame, 5000);
+        }
+        
+    }
+}
+
+
+function checkWin() {
+    const winPatterns = [
+        // Columns (B, I, N, G, O)
+        ['.cell1', '.cell2', '.cell3', '.cell4', '.cell5'],
+        ['.cell6', '.cell7', '.cell8', '.cell9', '.cell10'],
+        ['.cell11', '.cell12', '.cell13', '.cell14', '.cell15'],
+        ['.cell16', '.cell17', '.cell18', '.cell19', '.cell20'],
+        ['.cell21', '.cell22', '.cell23', '.cell24', '.cell25'],
+        
+        // Rows (Top to Bottom)
+        ['.cell1', '.cell6', '.cell11', '.cell16', '.cell21'],
+        ['.cell2', '.cell7', '.cell12', '.cell17', '.cell22'],
+        ['.cell3', '.cell8', '.cell13', '.cell18', '.cell23'],
+        ['.cell4', '.cell9', '.cell14', '.cell19', '.cell24'],
+        ['.cell5', '.cell10', '.cell15', '.cell20', '.cell25'],
+        
+        // Diagonals
+        ['.cell1', '.cell7', '.cell13', '.cell19', '.cell25'],
+        ['.cell5', '.cell9', '.cell13', '.cell17', '.cell21']
+    ];
+
+    // Check if every cell in at least one pattern is marked
+    const hasWon = winPatterns.some(pattern => {
+        return pattern.every(selector => {
+        // Automatically count the center Free Space as marked
+        if (selector === '.cell13') return true; 
+        
+        const cell = document.querySelector(selector);
+        return cell && cell.style.backgroundColor === 'yellow';
+        });
+    });
+
+    if (hasWon) {
+        clearInterval(intervalId);
+        isGameStarted = false;
+        letterEl.innerText = 'BINGO!';
+        numberEl.innerText = '';
+
+        setTimeout(() => {
+            
+        }, 100);
     }
 }
