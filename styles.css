@@ -291,8 +291,8 @@ body {
     }
     /* dimensions of the game board */
     .gameboard {
-        width: 700px;
-        height: 800px;
+        width: 660px;
+        height: 772px;
     }
     /* the header text: BINGO */
     .title {
@@ -317,13 +317,13 @@ body {
     }
     /* creating the square sizes of gameboard */
     .top-row div {
-        width: 140px;
-        height: 100px;
+        width: 132px;
+        height: 112px;
     }
     /* creating the square sizes of gameboard */
     .second-row div, .third-row div, .fourth-row div, .fifth-row div, .sixth-row div {
-        width: 140px;
-        height: 140px;
+        width: 132px;
+        height: 132px;
     }
     /* new card button */
     #new-card-button {
@@ -399,21 +399,21 @@ body {
     }
     /* new card button */
     #new-card-button {
-        width: 80px;
+        width: 100px;
         height: 50px;
         font-size: 20px;
         margin: 30px auto;
     }
     /* start game button */
     #give-number {
-        width: 80px;
+        width: 100px;
         height: 50px;
         font-size: 20px;
         margin: 20px auto;
     }
     /* pause game button */
     #pause-game {
-        width: 80px;
+        width: 100px;
         height: 50px;
         font-size: 20px;
         margin: 20px auto;
@@ -523,7 +523,7 @@ body {
     }
     /* free space font-size */
     .cell13 {
-        font-size: 15px;
+        font-size: 10px;
     }
     /* creating the square sizes of gameboard */
     .top-row div {
