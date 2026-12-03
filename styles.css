@@ -7,7 +7,7 @@
 body {
     width: 100%;
     height: auto;
-    background-color: cornsilk;
+    background-image: url("./images/milky-way.jpg");
     display: flex;
     justify-content: center;
     align-items: center;
@@ -32,20 +32,24 @@ body {
     width: 800px;
     height: 930px;
     box-shadow: 6px 6px 6px rgba(0,0,0,0.5);
+    border-radius: 15px;
     background-color: white;
     display: grid;
     grid-template-columns: (5, 1fr);
+    margin-top: 10px;
 }
 
 /* the header text: BINGO */
 .title {
-    font-size: 70px;
+    font-size: 75px;
+    color: lightblue;
+    margin-bottom: 10px;
 }
 
 /* the output div for the random letter */
 #letter {
     font-size: 70px;
-    color: blue;
+    color: white;
     margin: 10px 0;
 }
 
@@ -58,6 +62,7 @@ body {
     height: 85px;
     border-radius: 50%;
     border: 1px solid black;
+    text-shadow: 1px 1px 1px black;
     background-color: white;
     display: flex;
     justify-content: center;
@@ -107,6 +112,8 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
 }
 
 .second-row, .third-row, .fourth-row, .fifth-row, .sixth-row {
